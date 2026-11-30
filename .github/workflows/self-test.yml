@@ -1,0 +1,38 @@
+name: Self-test on a real DeWEB site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  real-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Offline tests
+        run: node --test test/*.test.mjs
+      - name: Fetch the chain copy of a published site (0#105), verifying every SHA-256
+        run: node bin/deweb-check.js fetch 0#105 "$RUNNER_TEMP/site"
+      - name: The unchanged copy matches the chain
+        uses: ./
+        with:
+          site: '0#105'
+          folder: ${{ runner.temp }}/site
+      - name: Change one line in style.css
+        run: echo '/* local change */' >> "$RUNNER_TEMP/site/style.css"
+      - name: The changed copy is reported as different
+        id: changed
+        continue-on-error: true
+        uses: ./
+        with:
+          site: '0#105'
+          folder: ${{ runner.temp }}/site
+      - name: Expect the check to fail on the difference
+        if: steps.changed.outcome != 'failure'
+        run: |
+          echo "deweb-check did not report the changed file"
+          exit 1
