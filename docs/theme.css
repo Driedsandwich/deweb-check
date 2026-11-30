@@ -1,13 +1,18 @@
-/* The only place with colors. One neutral grayscale theme and one accent; the palette will be chosen later. */
+/* The only place with colors. Palette p2 "high-contrast technical" (chosen 2026-11-30): light paper, indigo accent for the one primary action, four result colors that are always paired with an icon and a word. */
 :root {
-  --bg: #f3f3f3;
-  --surface: #ffffff;
-  --surface-2: #e8e8e8;
-  --line: #d2d2d2;
-  --ink: #111111;
-  --ink-2: #555555;
+  --bg: #f5f9fd;
+  --surface: #fefefe;
+  --surface-2: #e9ecfb;
+  --line: #8592b2;
+  --ink: #05050a;
+  --ink-2: #2e3d5e;
   --on-ink: #ffffff;
-  --accent: #1d4ed8;
+  --accent: #272be6;
   --on-accent: #ffffff;
   --focus: var(--accent);
+  --r-match: #015423;
+  --r-differs: #8f2f02;
+  --r-missing-locally: #02317e;
+  --r-missing-on-chain: #70216b;
+  --r-other: #2e3d5e;
 }

@@ -168,7 +168,7 @@ function renderRows(rows, illustrative) {
     const [mark, label] = LABELS[r.result];
     const text = r.result === 'match' && !r.bytesChecked && !illustrative ? 'Matches (hash only)' : label;
     const bad = r.result !== 'match';
-    const middle = el('div', { class: bad ? 'bad' : '' }, el('span', { class: 'mark', 'aria-hidden': 'true' }, mark), el('span', { class: 'label' }, text));
+    const middle = el('div', { class: (bad ? 'bad ' : '') + 'r-' + r.result }, el('span', { class: 'mark', 'aria-hidden': 'true' }, mark), el('span', { class: 'label' }, text));
     if (r.note) middle.append(el('span', { class: 'gloss' }, r.note));
     if (GLOSS[r.result] && !illustrative) middle.append(el('span', { class: 'gloss' }, GLOSS[r.result]));
     box.append(el('div', { class: 'cmp-row' },

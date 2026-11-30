@@ -23,7 +23,7 @@ nav.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--on-i
 
 h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 28px 0 8px; }
 .first { margin: 0 0 14px; font-size: 1.05rem; }
-button.primary { font: inherit; font-weight: 600; padding: 12px 22px; border: 0; border-radius: 8px; background: var(--ink); color: var(--on-ink); cursor: pointer; }
+button.primary { font: inherit; font-weight: 600; padding: 12px 22px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
 button.primary:hover { background: var(--ink-2); }
 button.secondary { font: inherit; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -53,6 +53,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .cmp-row .size { color: var(--ink-2); font-size: 0.85rem; }
 .mark { display: inline-flex; width: 1.5em; height: 1.5em; align-items: center; justify-content: center; border: 1.5px solid var(--ink); border-radius: 50%; margin-right: 8px; font-size: 0.85em; font-weight: 700; }
 .bad .mark { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.r-match { color: var(--r-match); } .r-differs, .r-chain-incomplete { color: var(--r-differs); } .r-missing-locally { color: var(--r-missing-locally); } .r-missing-on-chain { color: var(--r-missing-on-chain); } .r-no-hash, .r-pending { color: var(--r-other); }
+.r-match .mark, .r-differs .mark, .r-chain-incomplete .mark, .r-missing-locally .mark, .r-missing-on-chain .mark, .r-no-hash .mark, .r-pending .mark { background: transparent; border-color: currentColor; color: inherit; }
 .bad .label { font-weight: 700; }
 .illus { font-weight: 700; margin: 0 0 8px; }
 
