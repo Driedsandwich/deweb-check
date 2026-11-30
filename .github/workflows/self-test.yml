@@ -9,10 +9,10 @@ jobs:
   real-site:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Offline tests
         run: node --test test/*.test.mjs
       - name: Fetch the chain copy of a published site (0#105), verifying every SHA-256
