@@ -1,0 +1,543 @@
+{
+ "scanned": "2026-11-30",
+ "pinned_block": 77243105,
+ "nodes": [
+  "https://rpc.xlayer.tech (OKX)",
+  "https://xlayer.drpc.org (dRPC)"
+ ],
+ "site_store": "0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6",
+ "payment_contract": "0x68809Fd2fb343aA57D0aeB7f33Defe477c9666f9",
+ "note": "Read-only scan. Every opened container on X Layer with at least one DeWEB file. fileInfo was read from both operators at the pinned block; nodes_agree is true when both answers were byte-identical. container_live = DomainBinding.isContainerLive. 85 circuits could not be read in the container scan, so the list is a lower bound. SAMPLE: 4 sites only (the full scan file data/sites_20261130.json has the same schema and is added by the maintainer).",
+ "sites": [
+  {
+   "processor_index": 425,
+   "processor": "0x1900801e311184063b9d9c119c9d98aa4950e12c",
+   "circuit_id": 9,
+   "container": "0x2b6cedc361719b551d1410f9fa25d90719770adf",
+   "paths_count": 646,
+   "container_live": {
+    "okx": true,
+    "drpc": true
+   },
+   "files": [
+    {
+     "path": "assets/index-BchCgAus.js",
+     "size": 301291,
+     "contentType": "text/javascript",
+     "sha256": "93c7096fe6053ca032cc6573a2169f1a6d15ffe9f3921fb15f0675fdaba79cfb",
+     "updatedAt": 1795438829,
+     "chunkCount": 13,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/index-J9SKQEqf.css",
+     "size": 14320,
+     "contentType": "text/css",
+     "sha256": "db063f785636bff5c51bda055099e48c20c6f5d9d853005a71831da2620b5995",
+     "updatedAt": 1795438831,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "index.html",
+     "size": 22046,
+     "contentType": "text/html",
+     "sha256": "464a933cd3831fbad0b9dfcbda39f813eebf22166c0aba10e582349bb4f62bb9",
+     "updatedAt": 1795930198,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "apple-touch-icon-180.png",
+     "size": 1049,
+     "contentType": "image/png",
+     "sha256": "1d023087845ffd8eb51d68ddbb605a2b6956e73180fa787caf7d28449192e4f3",
+     "updatedAt": 1795503084,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "favicon-32.png",
+     "size": 368,
+     "contentType": "image/png",
+     "sha256": "90ea5c003d0c53700aa97db4ae8b5fd13211870122219970242ec28bbcdc5f8e",
+     "updatedAt": 1795503085,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "favicon.svg",
+     "size": 371,
+     "contentType": "image/svg+xml",
+     "sha256": "527f5a0819d691d4be85a8404e4b1fef5e54e9c07aa8692d7427ef6f74001fc7",
+     "updatedAt": 1795503087,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/_esm-DtONBFFp.js",
+     "size": 57270,
+     "contentType": "text/javascript",
+     "sha256": "4507b74beef87cbcf11d5874d28495f9aec9b3cdd16d4161f57596bd7365a228",
+     "updatedAt": 1795754377,
+     "chunkCount": 3,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AbiItem-BSR1zLAX.js",
+     "size": 67959,
+     "contentType": "text/javascript",
+     "sha256": "a4f5c237b77052444dc7a11a97818d4284cbb93c90663c652355495f63b8c749",
+     "updatedAt": 1795754385,
+     "chunkCount": 3,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/accessKey-D70BgQ9m.js",
+     "size": 125970,
+     "contentType": "text/javascript",
+     "sha256": "71f5f988e82687119875b41793cc14f2b07a0c6531a7cb3b207fb8fc6cb782da",
+     "updatedAt": 1795754399,
+     "chunkCount": 6,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AccountNotFoundScreen-DoeTBV8b-X3oBdbD-.js",
+     "size": 1049,
+     "contentType": "text/javascript",
+     "sha256": "d0dfc80ed51977faee4d24c25cbd9b56f22a2be828b24cc96cb85943dd13fe66",
+     "updatedAt": 1795754402,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AddFundsSelectionScreen-D2N5JZ83-DlodC__q.js",
+     "size": 3403,
+     "contentType": "text/javascript",
+     "sha256": "899969772585cccfce7b0486b1e37e6f83d9e7bff2b5f3375ca95985319d79fc",
+     "updatedAt": 1795754404,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/Address-Gm1e6Mbq-DBHzm8pM.js",
+     "size": 1549,
+     "contentType": "text/javascript",
+     "sha256": "a847a491eab19b8fc0e701c437728ed3c030608145adb1b5765fe15dce6bc902",
+     "updatedAt": 1795754406,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AffirmativeConsentScreen-C0ZVhVnS-BsfcCRKw.js",
+     "size": 2152,
+     "contentType": "text/javascript",
+     "sha256": "b8b3a96476a585e22d9cab4c2dd9c91ef34f2e52e16e17c5a124c527164e3e25",
+     "updatedAt": 1795754408,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AlertController-YoxPDBj5.js",
+     "size": 7041,
+     "contentType": "text/javascript",
+     "sha256": "ba9aa56148793419b79b42a04efc620f90308d1424fa1dd7996287c2eabec80e",
+     "updatedAt": 1795754410,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AllowlistRejectionScreen-BlCIh37Z-DFEjb4gz.js",
+     "size": 1079,
+     "contentType": "text/javascript",
+     "sha256": "298e8491b87ab02db1eaa3063e077f0d0a04a2551830a358500a4a75b21b8a7b",
+     "updatedAt": 1795754412,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/analytics-mkkvFRju-BRBcadka.js",
+     "size": 62,
+     "contentType": "text/javascript",
+     "sha256": "c19feab230609348234d52c4f65a6cfce755712b3d87d798ce48492990d01106",
+     "updatedAt": 1795754414,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/ApiController-CX2e3ejd.js",
+     "size": 143899,
+     "contentType": "text/javascript",
+     "sha256": "d0d1f0b99f6822c27a31b563df9ea875cde42120b65d44a95c54b260edd24a2f",
+     "updatedAt": 1795754432,
+     "chunkCount": 6,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/ArrowsRightLeftIcon-B-VpvMMr.js",
+     "size": 807,
+     "contentType": "text/javascript",
+     "sha256": "11c248a9491615c219bdc2efb7b8034785f0eb74f3938e5dd68cfe9ac9a6d45b",
+     "updatedAt": 1795754434,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AuthenticateWithWalletScreen-DVeoG-R6-BXkKNQrR.js",
+     "size": 1609,
+     "contentType": "text/javascript",
+     "sha256": "f01d5df194938e5d532e52406cac5e2ebda71244b80259459609b8b5b29dcaa8",
+     "updatedAt": 1795754436,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AwaitingEvmToSolBridgingScreen-D_BwOvQy-11ZW7LVH.js",
+     "size": 8248,
+     "contentType": "text/javascript",
+     "sha256": "ebb1bc8d167e855439adfb7ce86515eaa303c7511d25021fedbe6750833019a7",
+     "updatedAt": 1795754438,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AwaitingExternalEthereumTransferScreen-N0SMnd75-uTh2p9c7.js",
+     "size": 11118,
+     "contentType": "text/javascript",
+     "sha256": "4c0fcd54d15e8ae9a7f80bc0cea7ee0225aa12a3c0d41e62833e9fc833b081a6",
+     "updatedAt": 1795754440,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AwaitingPasswordlessCodeScreen-zAKbhkAu-C5v-EkMq.js",
+     "size": 9023,
+     "contentType": "text/javascript",
+     "sha256": "b273e1a66f334a5ddb5d3d67e4163c72b6f02b58bad6e3dfb24a026e1b619687",
+     "updatedAt": 1795754444,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/AwaitingSolToEvmBridgingScreen-BS7Mjdmv-BCtBtg9L.js",
+     "size": 5715,
+     "contentType": "text/javascript",
+     "sha256": "cc60227dbe4307483c5fd024195e7bd0cb9da63bb1ae661f301bd0598143b7ac",
+     "updatedAt": 1795754448,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/basic-D1IxlcOV.js",
+     "size": 103939,
+     "contentType": "text/javascript",
+     "sha256": "93e763e67c1432d3646a0c77f4ecac612d72eb75b72eef1d35ba371f5d6126c3",
+     "updatedAt": 1795754462,
+     "chunkCount": 5,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/BridgeNetworkSelectionView-CIv-p4fR-BmcezlLA.js",
+     "size": 19582,
+     "contentType": "text/javascript",
+     "sha256": "ba2ccbc9118147f50fc100c5123e3e40b4eca8b83cba06cf04c42f646d449c79",
+     "updatedAt": 1795754465,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/CaipNetworkUtil-td39EcRQ.js",
+     "size": 8309,
+     "contentType": "text/javascript",
+     "sha256": "8a4357771741790d6804191b5654b3311b70de963a3c3c385657942a02f981c8",
+     "updatedAt": 1795754468,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/call-v41ps_iQ.js",
+     "size": 104545,
+     "contentType": "text/javascript",
+     "sha256": "1855139ff66b2591fda2b176a7e3b4db83ea362501b38effd6d065a8aa8a844a",
+     "updatedAt": 1795754482,
+     "chunkCount": 5,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/capitalizeFirstLetter-DmLYqXsO-DtOXx-2n.js",
+     "size": 73,
+     "contentType": "text/javascript",
+     "sha256": "681b330416a10e709d52de66eaaa675275f4e74cde05ddfd8f193ef0b2bec200",
+     "updatedAt": 1795754485,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/CaptchaScreen-w92wNbln-BRg3yIgC.js",
+     "size": 2752,
+     "contentType": "text/javascript",
+     "sha256": "409c6c8c62f9770edd0229b0bb03185169cb55127d18549a48c2ea54a34b6512",
+     "updatedAt": 1795754487,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/ccip-Dzv25NGf.js",
+     "size": 7833,
+     "contentType": "text/javascript",
+     "sha256": "741695dd45e645d8b67850ee16c1fcf63f7f2375a99cb4743a3511882e56fb7e",
+     "updatedAt": 1795754489,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/check-B8o8ZNpi.js",
+     "size": 124,
+     "contentType": "text/javascript",
+     "sha256": "ad5df3b2b6b927e7856c00c4d2832ab0523da98ea70a6a7b2d004d3578416b30",
+     "updatedAt": 1795754491,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/Checkbox-D1EDeo41-CBza6Itl.js",
+     "size": 2488,
+     "contentType": "text/javascript",
+     "sha256": "9805b01a90c377f588c0860ee6cb45f1197685c36a1b921b91d6cd39bc996e88",
+     "updatedAt": 1795754493,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/CheckCircleIcon-C5-JLm-a.js",
+     "size": 711,
+     "contentType": "text/javascript",
+     "sha256": "7738f38cca466e8ef0647ad1ab5b9389c87981a15b9f5eef29c4ce5abf6c3b0d",
+     "updatedAt": 1795754495,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/CheckCircleIcon-L7pHUk8b.js",
+     "size": 585,
+     "contentType": "text/javascript",
+     "sha256": "427a1f5ca5bfc4a1263b5b7a0c2b5c6903e2817028feceefbe3e1121ea52e5c9",
+     "updatedAt": 1795754498,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/chevron-down-Bie_7Zqx.js",
+     "size": 128,
+     "contentType": "text/javascript",
+     "sha256": "345aab922df00489fd18dcefe5e01be4ef0f447086868d07f1be684975968d30",
+     "updatedAt": 1795754500,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/chevron-up-COudt6S8.js",
+     "size": 128,
+     "contentType": "text/javascript",
+     "sha256": "3fa3335b75bff281a189e9d9c30f2957e156d6b0c162aa0c19b1373c2d61d146",
+     "updatedAt": 1795754502,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/ChevronDownIcon-Cix9gOo-.js",
+     "size": 549,
+     "contentType": "text/javascript",
+     "sha256": "05d38d445b3291e2b95728f813bbe256d28310a106b410c4608723177b9aa40a",
+     "updatedAt": 1795754504,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/Chip-CZKIKt9K-DvWm5ag8.js",
+     "size": 1087,
+     "contentType": "text/javascript",
+     "sha256": "65dcf16db3a52cd35dec547c87597b482a9b99d23921120d7378622a40ba1c2c",
+     "updatedAt": 1795754506,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/circle-alert-BuHuWUR1.js",
+     "size": 250,
+     "contentType": "text/javascript",
+     "sha256": "9255ceee001380f8b64a94db901eba8986ed0ff87800bb342bbd6ca7c23755dd",
+     "updatedAt": 1795754508,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "assets/circle-check-big-lAOiCYlt.js",
+     "size": 194,
+     "contentType": "text/javascript",
+     "sha256": "240697eeb997c6d20650d8267d85747c9c861adbebeddf5d4e8e1a06bd618db0",
+     "updatedAt": 1795754510,
+     "chunkCount": 1,
+     "nodes_agree": true
+    }
+   ],
+   "files_truncated_in_sample": true
+  },
+  {
+   "processor_index": 402,
+   "processor": "0x0c7e6be748b0a0819e5f624bc3bdaad07dc3ac8e",
+   "circuit_id": 2,
+   "container": "0x3dec10c3ee04c5cc41ce692a05acef66cd481f6d",
+   "paths_count": 5,
+   "container_live": {
+    "okx": true,
+    "drpc": true
+   },
+   "files": [
+    {
+     "path": "releases/0x3895ee7df7d351294e145732ce4d863cb12d3cdefec1ed7c46ddc0a7d58971db/g0.tpk",
+     "size": 34574,
+     "contentType": "application/octet-stream",
+     "sha256": "b14d8dda739c8018d1254b4ae1473f51c41f43ac25aecec4e65e064e1fc1d9d3",
+     "updatedAt": 1793869601,
+     "chunkCount": 2,
+     "nodes_agree": true
+    },
+    {
+     "path": "releases/0x3895ee7df7d351294e145732ce4d863cb12d3cdefec1ed7c46ddc0a7d58971db/tpk-loader.js",
+     "size": 10075,
+     "contentType": "text/javascript",
+     "sha256": "2dc2bb0fbd1a77f427d7514257d96a17f273988c99da330bba8776743696fac9",
+     "updatedAt": 1793869622,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "releases/0x3895ee7df7d351294e145732ce4d863cb12d3cdefec1ed7c46ddc0a7d58971db/index.html",
+     "size": 791,
+     "contentType": "text/html",
+     "sha256": "33b723c4f6d904e80eadb618e1aa491d5ec3145c8370e5ded59c9aa49aac18e3",
+     "updatedAt": 1793869642,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "releases/0x3895ee7df7d351294e145732ce4d863cb12d3cdefec1ed7c46ddc0a7d58971db/g1.tpk",
+     "size": 1594141,
+     "contentType": "application/octet-stream",
+     "sha256": "97878f673b887bc9f7a8ac7a728a2df2d9bd9302fc96265faf624423e4dfb3c9",
+     "updatedAt": 1793871374,
+     "chunkCount": 67,
+     "nodes_agree": true
+    },
+    {
+     "path": "index.html",
+     "size": 947,
+     "contentType": "text/html",
+     "sha256": "65c164a332cdbcca985c766179e3b836753d0413de3ee009d22648717db6bca6",
+     "updatedAt": 1793875820,
+     "chunkCount": 1,
+     "nodes_agree": true
+    }
+   ]
+  },
+  {
+   "processor_index": 0,
+   "processor": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+   "circuit_id": 105,
+   "container": "0x2895adec1727c9df2dfb69d4f492dbdead3d55cb",
+   "paths_count": 4,
+   "container_live": {
+    "okx": true,
+    "drpc": true
+   },
+   "files": [
+    {
+     "path": ".well-known/taperelay.json",
+     "size": 222,
+     "contentType": "application/json",
+     "sha256": "55a61159a4e90b34877d08ce66658b98b253e957d5f68fb6e349dabc194b750b",
+     "updatedAt": 1795090703,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "index.html",
+     "size": 1222,
+     "contentType": "text/html; charset=utf-8",
+     "sha256": "da35d2bd948c9da4e72542b13d44d336eda1d0b66cf59b84a02380a847f274a6",
+     "updatedAt": 1795270345,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "app.js",
+     "size": 169441,
+     "contentType": "text/javascript; charset=utf-8",
+     "sha256": "8faa8bcbe41b737b876b7f56495a394249804fca98701f5816d617059d771577",
+     "updatedAt": 1795271420,
+     "chunkCount": 8,
+     "nodes_agree": true
+    },
+    {
+     "path": "style.css",
+     "size": 6352,
+     "contentType": "text/css; charset=utf-8",
+     "sha256": "72d4025303264ff001248741e8822ceb2eef982b692b157d736573b9e572ae30",
+     "updatedAt": 1795270339,
+     "chunkCount": 1,
+     "nodes_agree": true
+    }
+   ]
+  },
+  {
+   "processor_index": 265,
+   "processor": "0x69f663931209096037474d7c20402232e5c762ca",
+   "circuit_id": 1388,
+   "container": "0xc2890e5cbbe1b9303680dfc3caf84a1ad3f90b38",
+   "paths_count": 4,
+   "container_live": {
+    "okx": true,
+    "drpc": true
+   },
+   "files": [
+    {
+     "path": ".well-known/taperelay.json",
+     "size": 139,
+     "contentType": "application/json",
+     "sha256": "65d65c14f47dc57aedf4e345e18065b591c637093d67ff73e5d40870199fdc33",
+     "updatedAt": 1794502517,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "index.html",
+     "size": 2459,
+     "contentType": "text/html; charset=utf-8",
+     "sha256": "3fff83c2df6738428361df7f9c1c13b875c38f61b79baee9e7c90b12524d5c49",
+     "updatedAt": 1794911479,
+     "chunkCount": 1,
+     "nodes_agree": true
+    },
+    {
+     "path": "app.js",
+     "size": 127815,
+     "contentType": "text/javascript; charset=utf-8",
+     "sha256": "20ea47317c1644d1815aa0e62f7a23af741900f0b1cfb6dc9c4a583b748d24eb",
+     "updatedAt": 1794919887,
+     "chunkCount": 6,
+     "nodes_agree": true
+    },
+    {
+     "path": "style.css",
+     "size": 3454,
+     "contentType": "text/css; charset=utf-8",
+     "sha256": "cb2ec7033e4879801b506eb1c957308cedc2ab007011472ccd6b89faaffd31f5",
+     "updatedAt": 1794919895,
+     "chunkCount": 1,
+     "nodes_agree": true
+    }
+   ]
+  }
+ ]
+}
