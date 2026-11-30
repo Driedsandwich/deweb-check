@@ -4,9 +4,14 @@ Compare your local build folder with the copy of your site stored on chain, file
 
 Read-only. It never signs or sends a transaction and never asks for a wallet or a key. Node.js 20+, plain ES modules, no npm dependencies.
 
+- Web page: https://driedsandwich.github.io/deweb-check/
+- Demo video (2 min 35 s): https://youtu.be/6T7-ajbGkXg
+
 ## Who it is for
 
 The publisher of a DeWEB site, who wants to know before a release "is what I am about to upload what is already there?" and after a release "did every file really arrive?". It is not a monitor for other people's sites (see [How it differs](#how-it-differs)).
+
+How we reach them (plan, not yet validated): the open-source CLI, GitHub Action and browser page are the entry points; teams that need history or alerts are offered hosted automation.
 
 ## How it uses TapeOut on X Layer
 
@@ -114,6 +119,22 @@ Tools (all read-only): `compare_build(site, folder, verify_bytes?)`, `site_files
 - **TapeOut Audit** is an ecosystem integrity monitor: it re-hashes DeWEB files from two operators and signs reports.
 - **TapeUp** is a universal ledger on DeWEB with page-version verification.
 - **deweb-check** is for a site's own publisher: it compares their local build output with the chain copy and lists what to upload again, before and after a release.
+
+## Business model (plan, not yet validated)
+
+The CLI, the Action and the browser page stay free and open source. The revenue plan is hosted release checking with history and team alerts, plus a multi-site plan for studios that publish many DeWEB sites. These are hypotheses: there are no users, revenue or partners yet.
+
+## Why people would pay and keep using it
+
+Our hypothesis is that teams will pay for automation, retained history and alerts instead of repeating a manual check after every release. Use repeats with every release, and with every check for drift or an unfinished upload.
+
+## What we built during the event
+
+Built during X Layer TapeOut Accelerate by one person with AI coding assistance: the Node.js CLI (no npm dependencies), the GitHub Action, the browser page and the MCP server, plus the read-only scan of X Layer. The real-chain demo detects a one-file change on a published site (0#105). The scan found 94 containers holding DeWEB files (a lower bound), and both operators agreed on all 2,771 file records at the pinned block. The self-test workflow runs the Action against that real site on GitHub. All 33 offline tests pass.
+
+## What is next
+
+Hosted automated checking with history and team alerts, then multi-site workflows for studios.
 
 ## Tests
 
