@@ -92,14 +92,15 @@ $('picker').addEventListener('change', async e => {
   const files = [...e.target.files];
   if (!files.length) return;
   const myRun = ++state.running;
-  const folderName = files[0].webkitRelativePath.split('/')[0] || 'folder';
+  const folderName = files[0].webkitRelativePath.includes('/') ? files[0].webkitRelativePath.split('/')[0] : 'folder';
   const picked = files.filter(f => !f.webkitRelativePath.split('/').slice(1, -1).some(seg => SKIP.has(seg)));
   const local = [];
   $('choose').disabled = true;
   for (let i = 0; i < picked.length; i++) {
     $('folder-info').textContent = `Hashing ${i + 1} of ${picked.length} files on this device…`;
     const f = picked[i];
-    const rel = normalizeLocalPath(f.webkitRelativePath.split('/').slice(1).join('/'));
+    // Without a folder prefix (single files, drag and drop, some browsers) the path is just the file name.
+    const rel = normalizeLocalPath(f.webkitRelativePath.includes('/') ? f.webkitRelativePath.split('/').slice(1).join('/') : f.name);
     local.push({ path: rel, size: f.size, sha256: (await sha256Hex(new Uint8Array(await f.arrayBuffer()))).slice(2) });
     if (myRun !== state.running) return;
   }
@@ -195,7 +196,7 @@ async function refresh() {
     const result = await compareBuild(state.local, state.chainSite.files, { readChainBytes: $('bytes').checked ? chainByteReader(state.chainSite) : undefined });
     renderRows(result.rows, false);
     const m = result.summary;
-    summary.textContent = `${m.total} files: ${m.match} match, ${m.differs} differ, ${m.missingOnChain} missing on chain, ${m.missingLocally} missing locally, ${m.chainIncomplete} chain incomplete, ${m.noHash} no hash. To upload again: ${m.reuploadFiles} files, ${fmt(m.reuploadChunks)} chunks (a chunk is at most 24,000 bytes). ${m.allMatch ? 'Everything matches.' : 'Not everything matches.'}${state.chain ? ` Chain reads so far: ${state.chain.counts.calls}.` : ''}`;
+    summary.textContent = `${m.total} files: ${m.match} match, ${m.differs} differ, ${m.missingOnChain} missing on chain, ${m.missingLocally} missing locally, ${m.chainIncomplete} chain incomplete, ${m.noHash} no hash. To upload again: ${m.reuploadFiles} file${m.reuploadFiles === 1 ? '' : 's'}, ${fmt(m.reuploadChunks)} chunk${m.reuploadChunks === 1 ? '' : 's'} (a chunk is at most 24,000 bytes). ${m.allMatch ? 'Everything matches.' : 'Not everything matches.'}${state.chain ? ` Chain reads so far: ${state.chain.counts.calls}.` : ''}`;
   } catch (err) {
     summary.textContent = '';
     message('alert', err instanceof ChainReadError ? err.message : `Could not finish reading the chain: ${err.message}`);
