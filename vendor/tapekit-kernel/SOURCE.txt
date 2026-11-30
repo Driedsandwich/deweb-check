@@ -1,0 +1,1 @@
+TapeKit kernel, vendored unchanged from https://github.com/TapeOutProtocol/TapeKit (kernel/src, kernel/index.d.ts and LICENSE) at commit ebf861bced (2026-11-23). MIT License, Copyright (c) 2026 TapeOutProtocol.
