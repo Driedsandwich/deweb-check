@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deweb-check</title>
+<meta name="description" content="Compare a local build folder with the copy of a TapeOut DeWEB site stored on X Layer. Read-only.">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">deweb-check</span>
+    <span class="sub">TapeOut DeWEB &middot; X Layer</span>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" id="tab-compare" aria-pressed="true">Compare</button>
+      <button type="button" id="tab-sites" aria-pressed="false">Sites</button>
+    </nav>
+  </header>
+
+  <section class="notice" aria-label="Read-only notice and scan facts">
+    <div>
+      <div class="strong">Read-only. No wallet, no money, no transaction. Files you pick stay on this device.</div>
+      <div class="small" id="scan-date">Scan date: loading&hellip;</div>
+    </div>
+    <div><div class="big" id="stat-sites">&ndash;</div><div class="small">Sites with DeWEB files in the scan</div></div>
+    <div><div class="big" id="stat-files">&ndash;</div><div class="small">Files in those sites &middot; lower bound, some circuits could not be read in the scan</div></div>
+    <div><div class="big">2</div><div class="small">RPC operators &middot; OKX and dRPC</div></div>
+  </section>
+
+  <main id="view-compare">
+    <h1>Compare a local build</h1>
+    <p class="first"><strong>First:</strong> press &ldquo;Choose folder&rdquo; and pick your build output (for example <code>dist</code>). Then name the chain site and press Load.</p>
+    <div class="folder-line">
+      <button type="button" class="primary" id="choose">Choose folder</button>
+      <span class="muted" id="folder-info">No folder chosen yet.</span>
+      <input type="file" id="picker" webkitdirectory multiple hidden>
+    </div>
+
+    <form class="siterow" id="siteform">
+      <label for="site-select">Chain site</label>
+      <select id="site-select" aria-label="Pick a site from the scan"><option value="">from scan&hellip;</option></select>
+      <input type="text" id="site-input" placeholder="processor#circuit or tape:// name" autocomplete="off" spellcheck="false" aria-label="Chain site as processor#circuit or tape:// name">
+      <button type="submit" class="secondary" id="load">Load</button>
+      <label class="check"><input type="checkbox" id="bytes" checked> Also read the stored bytes of every hash match (slower; catches unfinished uploads)</label>
+    </form>
+
+    <div id="messages" role="status" aria-live="polite"></div>
+    <section class="panel status hidden" id="status" aria-label="Chain status"></section>
+
+    <section aria-label="Comparison">
+      <p class="illus" id="illus-label">Illustrative comparison (not your files)</p>
+      <div class="cmp" id="cmp"></div>
+      <p class="summary" id="summary"></p>
+    </section>
+
+    <div class="cmdbox"><code id="cmd">node bin/deweb-check.js compare &lt;site&gt; ./dist</code><button type="button" class="secondary" id="copy">Copy</button></div>
+
+    <section class="panel terms" aria-label="Terms">
+      <h2>Terms</h2>
+      <dl>
+        <dt>Pinned block</dt><dd>The one X Layer block every read is taken at, so all answers describe the same moment.</dd>
+        <dt>Operator</dt><dd>A company that runs public RPC nodes (here OKX and dRPC). A read counts only when two operators give the same answer.</dd>
+        <dt>Chunk</dt><dd>DeWEB stores a file in pieces of at most 24,000 bytes; re-uploading a file costs one upload per chunk.</dd>
+        <dt>No-hash</dt><dd>The chain lists the file but declares no SHA-256 for it, so it cannot be checked against your local file.</dd>
+        <dt>Chain-incomplete</dt><dd>The chain declares your file&rsquo;s hash, but the bytes stored on chain are missing or do not match it (usually an unfinished upload).</dd>
+      </dl>
+    </section>
+
+    <div class="facts">
+      <div>Every DeWEB site on X Layer is listed from on-chain reads in the scan.</div>
+      <div>A read is checked when OKX and dRPC agree at one pinned block.</div>
+      <div>File bytes are compared with the SHA-256 declared on chain.</div>
+      <div>TAP-10 site status: ok, unpaid, not-opened, store-changed.</div>
+      <div>File checks: ok, no-hash, incomplete, too-large.</div>
+    </div>
+  </main>
+
+  <main id="view-sites" class="hidden">
+    <h1>Sites in the scan</h1>
+    <p class="first" id="sites-intro"></p>
+    <p><input type="text" id="sites-filter" class="filter" placeholder="Filter, for example 425" aria-label="Filter sites"></p>
+    <table class="sites">
+      <thead><tr><th>Site</th><th class="num">Files</th><th class="num">Bytes</th><th>Live in scan</th><th></th></tr></thead>
+      <tbody id="sites-body"></tbody>
+    </table>
+    <p class="muted">&ldquo;Live in scan&rdquo; means DomainBinding.isContainerLive was true on both operators on the scan date. It is a snapshot; load a site on the Compare view for its current state.</p>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

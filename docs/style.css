@@ -1,0 +1,85 @@
+/* Layout and type only. Every color comes from theme.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding: 18px 0 10px; }
+header.top .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+header.top .sub { color: var(--ink-2); border-left: 1px solid var(--line); padding-left: 16px; }
+nav.tabs { display: flex; gap: 8px; margin-left: auto; }
+nav.tabs button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; cursor: pointer; }
+nav.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+.notice { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.notice > div { padding: 14px 16px; border-left: 1px solid var(--line); }
+.notice > div:first-child { border-left: 0; }
+.notice .big { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.notice .small { color: var(--ink-2); font-size: 0.875rem; }
+.notice .strong { font-weight: 600; }
+
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; margin: 28px 0 8px; }
+.first { margin: 0 0 14px; font-size: 1.05rem; }
+button.primary { font: inherit; font-weight: 600; padding: 12px 22px; border: 0; border-radius: 8px; background: var(--ink); color: var(--on-ink); cursor: pointer; }
+button.primary:hover { background: var(--ink-2); }
+button.secondary { font: inherit; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.folder-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.muted { color: var(--ink-2); }
+
+.siterow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.siterow label { font-weight: 600; }
+.siterow select, .siterow input[type="text"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.siterow input[type="text"] { flex: 1 1 260px; min-width: 0; }
+.siterow .check { flex-basis: 100%; font-weight: 400; color: var(--ink-2); font-size: 0.9rem; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
+.panel h2 { font-size: 1.05rem; margin: 0 0 10px; }
+.status dl, .terms dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.status dt, .terms dt { font-weight: 600; }
+.status dd, .terms dd { margin: 0; overflow-wrap: anywhere; }
+.gloss { display: block; color: var(--ink-2); font-size: 0.85rem; }
+.alert { border: 2px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 16px 0; background: var(--surface); }
+.alert strong { color: var(--accent); }
+
+.cmp { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.cmp-head, .cmp-row { display: grid; grid-template-columns: 1fr minmax(150px, 0.55fr) 1fr; }
+.cmp-head > div { padding: 12px 14px; font-weight: 700; background: var(--surface); }
+.cmp-head > div:nth-child(2), .cmp-row > div:nth-child(2) { background: var(--surface-2); }
+.cmp-row > div { padding: 9px 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; min-width: 0; }
+.cmp-row .size { color: var(--ink-2); font-size: 0.85rem; }
+.mark { display: inline-flex; width: 1.5em; height: 1.5em; align-items: center; justify-content: center; border: 1.5px solid var(--ink); border-radius: 50%; margin-right: 8px; font-size: 0.85em; font-weight: 700; }
+.bad .mark { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.bad .label { font-weight: 700; }
+.illus { font-weight: 700; margin: 0 0 8px; }
+
+.summary { margin-top: 12px; }
+.cmdbox { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 16px 0; }
+.cmdbox code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; }
+
+.facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--ink-2); }
+.facts > div { padding: 0 12px; border-left: 1px solid var(--line); }
+.facts > div:first-child { border-left: 0; padding-left: 0; }
+
+table.sites { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+table.sites th, table.sites td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+table.sites th { background: var(--surface-2); }
+table.sites td.num, table.sites th.num { text-align: right; }
+.filter { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); width: 100%; max-width: 320px; }
+.hidden { display: none !important; }
+
+@media (max-width: 720px) {
+  .notice { grid-template-columns: 1fr 1fr; }
+  .notice > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
+  .notice > div:nth-child(2) { border-left: 0; }
+  .cmp-head, .cmp-row { grid-template-columns: 1fr; }
+  .cmp-head > div:nth-child(2), .cmp-head > div:nth-child(3) { display: none; }
+  .cmp-row > div:nth-child(2) { background: var(--surface-2); }
+  .facts { grid-template-columns: 1fr; gap: 8px; }
+  .facts > div { border-left: 0; padding: 0; }
+  nav.tabs { margin-left: 0; }
+  table.sites { display: block; overflow-x: auto; }
+}

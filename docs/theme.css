@@ -1,0 +1,13 @@
+/* The only place with colors. One neutral grayscale theme and one accent; the palette will be chosen later. */
+:root {
+  --bg: #f3f3f3;
+  --surface: #ffffff;
+  --surface-2: #e8e8e8;
+  --line: #d2d2d2;
+  --ink: #111111;
+  --ink-2: #555555;
+  --on-ink: #ffffff;
+  --accent: #1d4ed8;
+  --on-accent: #ffffff;
+  --focus: var(--accent);
+}

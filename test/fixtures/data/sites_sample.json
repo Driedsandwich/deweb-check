@@ -1,0 +1,13 @@
+{
+  "scanned": "2026-11-30",
+  "pinned_block": 1000,
+  "nodes": ["https://rpc.xlayer.tech (OKX)", "https://xlayer.drpc.org (dRPC)"],
+  "note": "Test fixture, not real scan data.",
+  "sites": [
+    { "processor_index": 7, "circuit_id": 3, "container": "0x0000000000000000000000000000000000000007", "paths_count": 2, "container_live": { "okx": true, "drpc": true },
+      "files": [ { "path": "index.html", "size": 10, "contentType": "text/html", "sha256": "00", "chunkCount": 1, "nodes_agree": true },
+                 { "path": "a.js", "size": 5, "contentType": "text/javascript", "sha256": "00", "chunkCount": 1, "nodes_agree": true } ] },
+    { "processor_index": 8, "circuit_id": 1, "container": "0x0000000000000000000000000000000000000008", "paths_count": 1, "container_live": { "okx": false, "drpc": false },
+      "files": [ { "path": "index.html", "size": 1, "contentType": "text/html", "sha256": "00", "chunkCount": 1, "nodes_agree": true } ] }
+  ]
+}

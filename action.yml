@@ -1,0 +1,38 @@
+name: 'deweb-check'
+description: 'Compare a local build folder with the copy of a TapeOut DeWEB site stored on X Layer. Read-only; fails the job when anything differs.'
+author: 'Driedsandwich'
+branding:
+  icon: 'check-circle'
+  color: 'gray-dark'
+inputs:
+  site:
+    description: 'Site as processor#circuit (for example 0#105) or a tape:// name'
+    required: true
+  folder:
+    description: 'Build output folder, relative to the workspace (for example dist)'
+    required: true
+  no-bytes:
+    description: 'Set to "true" to compare only the declared SHA-256 and skip reading stored bytes'
+    required: false
+    default: 'false'
+  rpc:
+    description: 'Optional comma separated RPC URLs (at least two different operators). Default: OKX and dRPC'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Compare local build with the chain copy
+      shell: bash
+      env:
+        INPUT_SITE: ${{ inputs.site }}
+        INPUT_FOLDER: ${{ inputs.folder }}
+        INPUT_NO_BYTES: ${{ inputs.no-bytes }}
+        DEWEB_CHECK_RPC: ${{ inputs.rpc }}
+      run: |
+        args=(compare "$INPUT_SITE" "$INPUT_FOLDER")
+        if [ "$INPUT_NO_BYTES" = "true" ]; then args+=(--no-bytes); fi
+        node "$GITHUB_ACTION_PATH/bin/deweb-check.js" "${args[@]}"

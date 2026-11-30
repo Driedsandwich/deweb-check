@@ -1,0 +1,22 @@
+# Example workflow: after your build, compare the build output with what is stored on chain.
+# The job fails (exit code 1) when any file differs, is missing, or is incomplete on chain.
+# Read-only: no wallet, no secrets, no transaction.
+name: deweb-check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci && npm run build        # your build; output goes to ./dist
+      - uses: Driedsandwich/deweb-check@main
+        with:
+          site: '0#105'                      # processor#circuit of YOUR site
+          folder: dist

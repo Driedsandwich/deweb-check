@@ -1,0 +1,26 @@
+# deweb-check
+
+> Read-only tool that compares a local build folder with the copy of a TapeOut DeWEB site stored on X Layer, file by file, and counts what must be uploaded again. Node.js 20+, no dependencies, MIT. It never signs or sends a transaction and never needs a wallet or key.
+
+## What it does
+- compare <site> <folder>: per-file result (match, differs, missing-on-chain, missing-locally, chain-incomplete, no-hash), pinned block, whether two RPC operators (OKX, dRPC) agreed, files and 24,000-byte chunks to re-upload. Exit 0 all match, 1 differences, 2 error or unchecked read (split operators).
+- site <site>: TAP-10 status, container, holder, live (paid), pinned block, operator agreement, file list with declared SHA-256.
+- fetch <site> <folder>: download the chain copy with SHA-256 verification.
+- list: sites from the dated 2026-11-30 scan (a lower bound, not a live query).
+- <site> is processor#circuit such as 0#105, or a tape:// name.
+
+## Interfaces
+- CLI: bin/deweb-check.js
+- GitHub Action: action.yml (inputs site, folder, no-bytes, rpc); example in examples/deweb-check.yml
+- MCP server (stdio): bin/deweb-check-mcp.js, tools compare_build(site, folder, verify_bytes?), site_files(site), list_sites()
+- Static web page: docs/ (hashes files in the browser, never uploads them)
+
+## Read rules
+- Only eth_call, eth_chainId, eth_blockNumber, eth_getStorageAt.
+- A read is "checked" only when two different operators return the same answer at one pinned block; a disagreement is reported as split, never as checked.
+
+## Files
+- README.md: full documentation and honest limits
+- src/compare.js: pure comparison logic (CHUNK_SIZE, chunksFor, normalizeLocalPath, compareBuild)
+- src/chain.js: reads through the vendored TapeKit kernel (vendor/tapekit-kernel, MIT)
+- data/sites_20261130.json: the scan; data/sites_sample.json: 4-site sample fallback

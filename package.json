@@ -1,8 +1,17 @@
 {
   "name": "deweb-check",
   "version": "0.1.0",
+  "description": "Compare a local build with its copy on TapeOut DeWEB (X Layer), file by file. Read-only.",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=20" },
+  "bin": {
+    "deweb-check": "bin/deweb-check.js",
+    "deweb-check-mcp": "bin/deweb-check-mcp.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build:docs": "node scripts/build-docs.mjs"
+  }
 }
