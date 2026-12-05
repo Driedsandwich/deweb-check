@@ -27,7 +27,7 @@
     </div>
     <div><div class="big" id="stat-sites">&ndash;</div><div class="small">Sites with DeWEB files in the scan</div></div>
     <div><div class="big" id="stat-files">&ndash;</div><div class="small">Files in those sites &middot; lower bound, some circuits could not be read in the scan</div></div>
-    <div><div class="big">2</div><div class="small">RPC operators &middot; OKX and dRPC</div></div>
+    <div><div class="big">2</div><div class="small">RPC operators (public chain-read endpoints) &middot; OKX and dRPC</div></div>
   </section>
 
   <main id="view-compare">
@@ -42,9 +42,9 @@
     <form class="siterow" id="siteform">
       <label for="site-select">Chain site</label>
       <select id="site-select" aria-label="Pick a site from the scan"><option value="">from scan&hellip;</option></select>
-      <input type="text" id="site-input" placeholder="processor#circuit or tape:// name" autocomplete="off" spellcheck="false" aria-label="Chain site as processor#circuit or tape:// name">
+      <input type="text" id="site-input" placeholder="e.g. 0#105 (processor#circuit) or a tape:// name" autocomplete="off" spellcheck="false" aria-label="Chain site as processor#circuit or tape:// name">
       <button type="submit" class="secondary" id="load">Load</button>
-      <label class="check"><input type="checkbox" id="bytes" checked> Also read the stored bytes of every hash match (slower; catches unfinished uploads)</label>
+      <label class="check"><input type="checkbox" id="bytes" checked> Also read the stored bytes of every hash match (slower; catches unfinished uploads; untick to compare declared hashes only)</label>
     </form>
 
     <div id="messages" role="status" aria-live="polite"></div>
