@@ -116,6 +116,7 @@ Tools (all read-only): `compare_build(site, folder, verify_bytes?)`, `site_files
 ## Scope and limits
 
 - Read-only. deweb-check cannot upload, fix or publish anything; it only tells you what to upload again.
+- It is a checker, not a viewer: it never displays or serves a site. `compare` and `fetch` also read `unpaid` sites (`deweb-check site` shows the status), because TAP-10 §6.3 states that on-chain data is public and that the fee is enforced by viewers ("shells"), which must display only `ok` sites. This lets a holder check an upload before paying.
 - It trusts two public RPC operators agreeing at one block. A read is adopted only when both give the same answer at the pinned block; a disagreement is reported, never treated as checked. This is not a light client or a proof.
 - The scan (`data/sites_20261130.json`, shown by `list` and in the page) is a dated snapshot of 2026-11-30: 94 containers with DeWEB files and 2,771 files, `fileInfo` from two operators that agreed at block 77,243,105, "live" from `DomainBinding.isContainerLive`. The counts are a **lower bound**: 85 circuits could not be read in that scan, so containers behind them may be missing from the list. If `data/sites_20261130.json` is missing the tools fall back to `data/sites_sample.json`, a 4-site sample.
 - `no-hash` files and files over the kernel's per-file limit (350 chunks, 8,400,000 bytes) cannot be verified; a site with more than the kernel's manifest limit (5,000 paths) is truncated and flagged.
