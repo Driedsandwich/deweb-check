@@ -1,5 +1,5 @@
 # Example workflow: after your build, compare the build output with what is stored on chain.
-# The job fails (exit code 1) when any file differs, is missing, or is incomplete on chain.
+# The job fails (exit code 1) unless every file matches: a file differs, is missing on either side, is incomplete on chain, or has no hash.
 # Read-only: no wallet, no secrets, no transaction.
 name: deweb-check
 on:

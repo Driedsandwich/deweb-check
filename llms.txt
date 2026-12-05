@@ -16,7 +16,7 @@
 - Static web page: docs/ (hashes files in the browser, never uploads them)
 
 ## Read rules
-- Only eth_call, eth_chainId, eth_blockNumber, eth_getStorageAt.
+- Only eth_call, eth_blockNumber, eth_getStorageAt (all read-only).
 - A read is "checked" only when two different operators return the same answer at one pinned block; a disagreement is reported as split, never as checked.
 
 ## Files

@@ -22,7 +22,7 @@ Options:
   -h, --help     show this help
 
 Exit codes: 0 everything matches, 1 something differs, 2 usage error or a read that could not be checked (including split operators).
-Nothing is ever signed or sent: only eth_call, eth_chainId, eth_blockNumber and eth_getStorageAt are used.`;
+Nothing is ever signed or sent: only eth_call, eth_blockNumber and eth_getStorageAt are sent.`;
 
 export class UsageError extends Error {}
 

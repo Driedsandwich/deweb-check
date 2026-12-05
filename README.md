@@ -1,6 +1,6 @@
 # deweb-check
 
-Compare your local build folder with the copy of your site stored on chain, file by file, before and after publishing to **TapeOut DeWEB** (website files stored on the X Layer blockchain). It tells you which files match, which differ, which are missing on either side, and how many 24,000-byte chunks you would have to upload again.
+Compare your local build folder with the copy of your site stored on chain, file by file, before and after publishing to **TapeOut DeWEB** (website files stored on the X Layer blockchain). It tells you which files match, which differ, which are missing on either side, and how many chunks you would have to upload again (DeWEB stores each file in chunks of 24,000 bytes, so a changed file is uploaded again chunk by chunk). It works on a site that is already on chain; for a site that has never been published there is nothing to compare yet.
 
 Read-only. It never signs or sends a transaction and never asks for a wallet or a key. Node.js 20+, plain ES modules, no npm dependencies.
 
@@ -9,18 +9,18 @@ Read-only. It never signs or sends a transaction and never asks for a wallet or 
 
 ## Who it is for
 
-The publisher of a DeWEB site, who wants to know before a release "is what I am about to upload what is already there?" and after a release "did every file really arrive?". It is not a monitor for other people's sites (see [How it differs](#how-it-differs)).
+The publisher of a DeWEB site, who wants to know before a release "is what I am about to upload what is already there?" and after a release "did every file really arrive?". You can point it at any public site (the demo below uses someone else's published site because I have no wallet), but it is built around your own build folder rather than watching the whole ecosystem (see [How it differs](#how-it-differs)).
 
 How we reach them (plan, not yet validated): the open-source CLI, GitHub Action and browser page are the entry points; teams that need history or alerts are offered hosted automation.
 
 ## How it uses TapeOut on X Layer
 
-- **TAP-10 access layer**: a site is named by its processor and circuit (`processor#circuit`, for example `0#105`, which is the name `105.2.0.tape`). The status of a site (`ok`, `unpaid`, `not-opened`, `store-changed`, ...) comes from the TapeKit kernel's TAP-10 resolution. `unpaid` sites can still be compared (their files exist on chain); every other non-`ok` status stops the run with the reason.
+- **TAP-10 access layer**: on TapeOut, a DeWEB site belongs to a taped-out circuit, and a circuit is identified by the processor contract it lives in and its id there. So a site is named `processor#circuit` (for example `0#105`: processor 0, circuit 105), which is the same site as the on-chain name `105.2.0.tape`. The status of a site comes from the TapeKit kernel's TAP-10 resolution: `ok` (published and paid), `unpaid` (files on chain but the name is not paid for, so official clients do not display it), `not-opened` (the circuit has no file container yet), `store-changed` (the file store contract is not the version the kernel trusts, so it refuses to read), and a few name errors. `unpaid` sites can still be compared (their files exist on chain); every other non-`ok` status stops the run with the reason.
 - **SiteRegistry** (`0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6` on X Layer, from the kernel config): `pathCount` and `pathsRange` give the file list; `fileInfo` gives size, content type, declared SHA-256, update time and chunk count per file; `read` and `readRange` return the stored bytes.
 - **DomainBinding** (`0x68809Fd2fb343aA57D0aeB7f33Defe477c9666f9`): `isLive` and `isContainerLive` tell whether the site is paid for ("live").
 - **TapeKit kernel** (vendored unchanged in `vendor/tapekit-kernel/`, MIT, TapeOutProtocol/TapeKit at `ebf861bced`): name parsing, the `XLAYER_MAINNET` network configuration, multi-operator reads at one pinned block, site resolution, the manifest and per-file reads with SHA-256 verification. deweb-check adds the comparison (`src/compare.js`), a small helper that reads every file's `fileInfo` in one batch (`src/chain.js`), the CLI, the Action, the MCP server and the web page.
 
-Only `eth_call`, `eth_chainId`, `eth_blockNumber` and `eth_getStorageAt` are used.
+Only `eth_call`, `eth_blockNumber` and `eth_getStorageAt` are sent (all read-only).
 
 ### How a read is checked
 
@@ -51,16 +51,17 @@ Results per file:
 | `chain-incomplete` | The chain declares your file's hash, but the stored bytes do not hash to it or have the wrong length (typically an unfinished upload). |
 | `no-hash` | The chain lists the file but declares no hash, so it cannot be checked. |
 
-The summary counts the files and 24,000-byte chunks to upload again (`differs` + `missing-on-chain` + `chain-incomplete`; `no-hash` cannot be judged and is not counted). Exit code: `0` everything matches, `1` something differs or is missing, `2` usage error or a read that could not be checked (including split operators).
+The summary counts the files and 24,000-byte chunks to upload again (`differs` + `missing-on-chain` + `chain-incomplete`; `no-hash` cannot be judged and is not counted). Exit code of `compare`: `0` every file matches, `1` anything else (differs, missing on either side, chain incomplete, or no hash to compare), `2` usage error or a read that could not be checked (including split operators). `fetch` exits `0` when every file was written and verified, `1` when a file was refused (for example an unfinished upload), `2` on the same errors.
 
-### Demo (real chain, 2026-11-30)
+### Demo (real chain)
 
-I cannot publish a site of my own (that needs a wallet), so the demo uses a real published site. `fetch 0#105` downloaded its 4 files from chain (hashes checked against the declared SHA-256); I appended one line to `style.css` in a copy and ran `compare`:
+I cannot publish a site of my own (that needs a wallet), so the demo uses a real published site. `fetch 0#105` downloaded its 4 files from chain (each file checked against its declared SHA-256). I copied the folder, appended one line to `style.css` and ran `compare` (run again on 2026-12-06):
 
 ```
+$ echo '/* local change */' >> ./local_changed/style.css
 $ node bin/deweb-check.js compare 0#105 ./local_changed
 Site           0#105 = 105.2.0.tape
-Pinned block   77,244,753
+Pinned block   77,725,350
 Operators      agreed: OKX (https://rpc.xlayer.tech) and dRPC (https://xlayer.drpc.org)
 Chain bytes    read and hashed for every hash match
 Chain reads    54 JSON-RPC calls in 28 HTTP requests (both operators counted)
@@ -70,11 +71,19 @@ RESULT   PATH                        LOCAL    CHAIN
 match    .well-known/taperelay.json  222      222
 match    app.js                      169,441  169,441
 match    index.html                  1,222    1,222
-differs  style.css                   6,375    6,352
+differs  style.css                   6,371    6,352
 
 4 files: 3 match, 1 differ, 0 missing on chain, 0 missing locally, 0 chain incomplete, 0 no hash.
 To upload again: 1 file, 1 chunk of 24,000 bytes (differs + missing on chain + chain incomplete).
 Not everything matches.
+```
+
+The exit code is 1. The unchanged copy reports 4 match and exits 0.
+
+An unfinished upload on the real chain: site `231#1` declares 121 files. `fetch 231#1` wrote 120 verified files and refused one, exit code 1:
+
+```
+not written: programs/program-eb68f0502c83434d/vendor/three/build/three.core.js: incomplete (stored bytes do not match the declared SHA-256 or size, not written)
 ```
 
 ## Quick start: GitHub Action
@@ -86,11 +95,11 @@ Not everything matches.
     folder: dist      # your build output
 ```
 
-The job fails when anything differs. Inputs: `site`, `folder`, `no-bytes` (`'true'` to skip reading stored bytes), `rpc` (comma separated URLs). A complete workflow is in [`examples/deweb-check.yml`](examples/deweb-check.yml). The action needs no secrets.
+The job fails unless every file matches (the same rule as exit code 0). Inputs: `site`, `folder`, `no-bytes` (`'true'` to skip reading stored bytes), `rpc` (comma separated URLs). Add the step after your build step in a workflow file such as `.github/workflows/deweb-check.yml`; a complete workflow (checkout, Node.js, build, then this step) is in [`examples/deweb-check.yml`](examples/deweb-check.yml). The action needs no secrets.
 
 ## Quick start: MCP server
 
-`bin/deweb-check-mcp.js` is an MCP server over stdio (newline-delimited JSON-RPC, no dependencies). Example client configuration:
+MCP (Model Context Protocol) is the standard way AI assistants and agents such as Claude Desktop call outside tools. `bin/deweb-check-mcp.js` is an MCP server over stdio (newline-delimited JSON-RPC, no dependencies). Example client configuration:
 
 ```json
 { "mcpServers": { "deweb-check": { "command": "node", "args": ["/path/to/deweb-check/bin/deweb-check-mcp.js"] } } }
@@ -100,19 +109,19 @@ Tools (all read-only): `compare_build(site, folder, verify_bytes?)`, `site_files
 
 ## Quick start: web page
 
-`docs/` is a static page for GitHub Pages (serve the `docs` folder). Press **Choose folder**, pick your build output, name the chain site, press **Load**. The browser hashes your files with WebCrypto and never uploads them; it reads the chain straight from the two RPC endpoints through the vendored kernel (both allow CORS from `https://driedsandwich.github.io`, so the live reading works from that origin; from other origins the browser may block it). A second view lists the sites from the scan. All colors are custom properties in `docs/theme.css`.
+`docs/` is a static page for GitHub Pages (serve the `docs` folder). Press **Choose folder**, pick your build output, name the chain site, press **Load**. The browser hashes your files with WebCrypto and never uploads them; it reads the chain straight from the two RPC endpoints through the vendored kernel (both allow CORS from `https://driedsandwich.github.io`; on 2026-11-30 the published page loaded `0#105` from both operators and compared a picked folder; from other origins the browser may block the reads). A second view lists the sites from the scan.
 
 `docs/js/`, `docs/vendor/` and `docs/data/sites.json` are copies made by `npm run build:docs` (GitHub Pages serves only `docs/`); a test fails if they drift from `src/`, `vendor/` and `data/`.
 
 ## Honest limits
 
 - Read-only. deweb-check cannot upload, fix or publish anything; it only tells you what to upload again.
-- It trusts two public RPC operators agreeing at one block. Two operators agreeing is much stronger than one, but it is not a light client or a proof.
-- The scan (`data/sites_20261130.json`, shown by `list` and in the page) is a dated snapshot of 2026-11-30: 94 containers with DeWEB files and 2,771 files, `fileInfo` from two operators that agreed at block 77,243,105, "live" from `DomainBinding.isContainerLive`. It is a **lower bound**: 85 circuits could not be read in that scan. If `data/sites_20261130.json` is missing the tools fall back to `data/sites_sample.json`, a 4-site sample.
-- `no-hash` files and files over the kernel's size limit cannot be verified; a site with more than the kernel's manifest limit (5,000 paths) is truncated and flagged.
+- It trusts two public RPC operators agreeing at one block. A read is adopted only when both give the same answer at the pinned block; a disagreement is reported, never treated as checked. This is not a light client or a proof.
+- The scan (`data/sites_20261130.json`, shown by `list` and in the page) is a dated snapshot of 2026-11-30: 94 containers with DeWEB files and 2,771 files, `fileInfo` from two operators that agreed at block 77,243,105, "live" from `DomainBinding.isContainerLive`. The counts are a **lower bound**: 85 circuits could not be read in that scan, so containers behind them may be missing from the list. If `data/sites_20261130.json` is missing the tools fall back to `data/sites_sample.json`, a 4-site sample.
+- `no-hash` files and files over the kernel's per-file limit (350 chunks, 8,400,000 bytes) cannot be verified; a site with more than the kernel's manifest limit (5,000 paths) is truncated and flagged.
 - Byte verification reads every file whose hash matches, so a large site costs many RPC calls (the output prints the count). `--no-bytes` skips that.
 - I could not publish a site of my own because that needs a wallet; the demo above compares a real published site, fetched from chain, with a local copy where I changed one file.
-- The page was checked for layout in headless Chrome, but its live chain reading was not exercised from the allowed origin; the same code path (`src/chain.js`) is what the CLI uses.
+- The page's live chain reading was exercised on the published page in Chrome on 2026-11-30 (site `0#105`); it uses the same code path (`src/chain.js`) as the CLI.
 
 ## How it differs
 
@@ -126,7 +135,7 @@ The CLI, the Action and the browser page stay free and open source. The revenue 
 
 ## Why people would pay and keep using it
 
-Our hypothesis is that teams will pay for automation, retained history and alerts instead of repeating a manual check after every release. Use repeats with every release, and with every check for drift or an unfinished upload.
+Our hypothesis is that teams will pay for automation, retained history and alerts instead of repeating a manual check after every release. The check is needed again at every release, and again whenever a team wants to confirm that nothing drifted or that an upload finished.
 
 ## What we built during the event
 
