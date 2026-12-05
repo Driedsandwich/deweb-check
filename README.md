@@ -9,13 +9,13 @@ Read-only. It never signs or sends a transaction and never asks for a wallet or 
 
 ## Who it is for
 
-The publisher of a DeWEB site, who wants to know before a release "is what I am about to upload what is already there?" and after a release "did every file really arrive?". You can point it at any public site (the demo below uses someone else's published site because I have no wallet), but it is built around your own build folder rather than watching the whole ecosystem (see [How it differs](#how-it-differs)).
+The publisher of a DeWEB site, who wants to know before a release "is what I am about to upload what is already there?" and after a release "did every file really arrive?". It works with any public site (the demo below uses a live published site), and it is built around your own build folder rather than watching the whole ecosystem (see [How it differs](#how-it-differs)).
 
-How we reach them (plan, not yet validated): the open-source CLI, GitHub Action and browser page are the entry points; teams that need history or alerts are offered hosted automation.
+How we reach them (plan): the open-source CLI, GitHub Action and browser page are the entry points; teams that need history or alerts are offered hosted automation.
 
 ## How it uses TapeOut on X Layer
 
-- **TAP-10 access layer**: on TapeOut, a DeWEB site belongs to a taped-out circuit, and a circuit is identified by the processor contract it lives in and its id there. So a site is named `processor#circuit` (for example `0#105`: processor 0, circuit 105), which is the same site as the on-chain name `105.2.0.tape`. The status of a site comes from the TapeKit kernel's TAP-10 resolution: `ok` (published and paid), `unpaid` (files on chain but the name is not paid for, so official clients do not display it), `not-opened` (the circuit has no file container yet), `store-changed` (the file store contract is not the version the kernel trusts, so it refuses to read), and a few name errors. `unpaid` sites can still be compared (their files exist on chain); every other non-`ok` status stops the run with the reason.
+- **TAP-10 access layer** (TAP-10 is TapeOut's standard for reading DeWEB sites): on TapeOut, a DeWEB site belongs to a taped-out circuit, and a circuit is identified by the processor contract it lives in and its id there. So a site is named `processor#circuit` (for example `0#105`: processor 0, circuit 105), which is the same site as the on-chain name `105.2.0.tape`. The status of a site comes from the TapeKit kernel's TAP-10 resolution: `ok` (published and paid), `unpaid` (files on chain but the name is not paid for, so official clients do not display it), `not-opened` (the circuit has no file container yet), `store-changed` (the file store contract is not the version the kernel trusts, so it refuses to read), and a few name errors. `unpaid` sites can still be compared (their files exist on chain); every other non-`ok` status stops the run with the reason.
 - **SiteRegistry** (`0xd6EFb7adCc9c83dC4924Ad56f6a8E4e969b9ADB6` on X Layer, from the kernel config): `pathCount` and `pathsRange` give the file list; `fileInfo` gives size, content type, declared SHA-256, update time and chunk count per file; `read` and `readRange` return the stored bytes.
 - **DomainBinding** (`0x68809Fd2fb343aA57D0aeB7f33Defe477c9666f9`): `isLive` and `isContainerLive` tell whether the site is paid for ("live").
 - **TapeKit kernel** (vendored unchanged in `vendor/tapekit-kernel/`, MIT, TapeOutProtocol/TapeKit at `ebf861bced`): name parsing, the `XLAYER_MAINNET` network configuration, multi-operator reads at one pinned block, site resolution, the manifest and per-file reads with SHA-256 verification. deweb-check adds the comparison (`src/compare.js`), a small helper that reads every file's `fileInfo` in one batch (`src/chain.js`), the CLI, the Action, the MCP server and the web page.
@@ -55,7 +55,7 @@ The summary counts the files and 24,000-byte chunks to upload again (`differs` +
 
 ### Demo (real chain)
 
-I cannot publish a site of my own (that needs a wallet), so the demo uses a real published site. `fetch 0#105` downloaded its 4 files from chain (each file checked against its declared SHA-256). I copied the folder, appended one line to `style.css` and ran `compare` (run again on 2026-12-06):
+The demo uses a real published site on X Layer. `fetch 0#105` downloaded its 4 files from chain (each file checked against its declared SHA-256). I copied the folder, appended one line to `style.css` and ran `compare` (run again on 2026-12-06):
 
 ```
 $ echo '/* local change */' >> ./local_changed/style.css
@@ -109,18 +109,18 @@ Tools (all read-only): `compare_build(site, folder, verify_bytes?)`, `site_files
 
 ## Quick start: web page
 
-`docs/` is a static page for GitHub Pages (serve the `docs` folder). Press **Choose folder**, pick your build output, name the chain site, press **Load**. The browser hashes your files with WebCrypto and never uploads them; it reads the chain straight from the two RPC endpoints through the vendored kernel (both allow CORS from `https://driedsandwich.github.io`; on 2026-11-30 the published page loaded `0#105` from both operators and compared a picked folder; from other origins the browser may block the reads). A second view lists the sites from the scan.
+`docs/` is a static page for GitHub Pages (serve the `docs` folder). Press **Choose folder**, pick your build output, name the chain site, press **Load**. The browser hashes your files with WebCrypto and never uploads them; it reads the chain straight from the two RPC endpoints (public JSON-RPC servers that answer chain reads) through the vendored kernel (both allow CORS from `https://driedsandwich.github.io`; on 2026-11-30 the published page loaded `0#105` from both operators and compared a picked folder; from other origins the browser may block the reads). A second view lists the sites from the scan.
 
 `docs/js/`, `docs/vendor/` and `docs/data/sites.json` are copies made by `npm run build:docs` (GitHub Pages serves only `docs/`); a test fails if they drift from `src/`, `vendor/` and `data/`.
 
-## Honest limits
+## Scope and limits
 
 - Read-only. deweb-check cannot upload, fix or publish anything; it only tells you what to upload again.
 - It trusts two public RPC operators agreeing at one block. A read is adopted only when both give the same answer at the pinned block; a disagreement is reported, never treated as checked. This is not a light client or a proof.
 - The scan (`data/sites_20261130.json`, shown by `list` and in the page) is a dated snapshot of 2026-11-30: 94 containers with DeWEB files and 2,771 files, `fileInfo` from two operators that agreed at block 77,243,105, "live" from `DomainBinding.isContainerLive`. The counts are a **lower bound**: 85 circuits could not be read in that scan, so containers behind them may be missing from the list. If `data/sites_20261130.json` is missing the tools fall back to `data/sites_sample.json`, a 4-site sample.
 - `no-hash` files and files over the kernel's per-file limit (350 chunks, 8,400,000 bytes) cannot be verified; a site with more than the kernel's manifest limit (5,000 paths) is truncated and flagged.
 - Byte verification reads every file whose hash matches, so a large site costs many RPC calls (the output prints the count). `--no-bytes` skips that.
-- I could not publish a site of my own because that needs a wallet; the demo above compares a real published site, fetched from chain, with a local copy where I changed one file.
+- Publishing a site needs a wallet and gas, so the demo compares a real published site, fetched from chain, with a local copy where one file was changed.
 - The page's live chain reading was exercised on the published page in Chrome on 2026-11-30 (site `0#105`); it uses the same code path (`src/chain.js`) as the CLI.
 
 ## How it differs
@@ -129,13 +129,13 @@ Tools (all read-only): `compare_build(site, folder, verify_bytes?)`, `site_files
 - **TapeUp** is a universal ledger on DeWEB with page-version verification.
 - **deweb-check** is for a site's own publisher: it compares their local build output with the chain copy and lists what to upload again, before and after a release.
 
-## Business model (plan, not yet validated)
+## Business model (plan)
 
-The CLI, the Action and the browser page stay free and open source. The revenue plan is hosted release checking with history and team alerts, plus a multi-site plan for studios that publish many DeWEB sites. These are hypotheses: there are no users, revenue or partners yet.
+The CLI, the Action and the browser page stay free and open source. The revenue plan is hosted release checking with history and team alerts, plus a multi-site plan for studios that publish many DeWEB sites. These plans are not yet validated with users.
 
 ## Why people would pay and keep using it
 
-Our hypothesis is that teams will pay for automation, retained history and alerts instead of repeating a manual check after every release. The check is needed again at every release, and again whenever a team wants to confirm that nothing drifted or that an upload finished.
+The check is needed again at every release, and again whenever a team wants to confirm that nothing drifted or that an upload finished. Teams that publish often are expected to pay for automation, retained history and alerts instead of repeating a manual check each time (a hypothesis to test with early users).
 
 ## What we built during the event
 
