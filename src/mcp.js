@@ -52,6 +52,12 @@ const failure = message => ({ ...text(message), isError: true });
 export async function callTool(name, args = {}, deps = {}) {
   const makeChain = deps.makeChain || createChain;
   const loadScan = deps.loadScan || loadScanFile;
+  const tool = TOOLS.find(t => t.name === name);
+  if (tool) {
+    const allowed = Object.keys(tool.inputSchema.properties);
+    const unknown = Object.keys(args).filter(key => !allowed.includes(key));
+    if (unknown.length) return failure(`Unknown argument: ${unknown.join(', ')}. ${name} accepts: ${allowed.join(', ') || '(no arguments)'}.`);
+  }
   try {
     if (name === 'list_sites') {
       const scan = await loadScan();
